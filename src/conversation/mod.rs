@@ -534,13 +534,7 @@ impl Conversation {
     ) -> Result<()> {
         self.require_idle()?;
         let result = (|| {
-            self.validate_send()?;
-            if agent_command.is_some() && self.draft().trim().is_empty() {
-                return Err(Error::new(
-                    "INVALID_ARGUMENT",
-                    "Enter a design request for the selected command",
-                ));
-            }
+            self.validate_send(agent_command.as_deref())?;
             let mut preparation = preparation::Preparation::start(
                 self.store.clone(),
                 self.args.style.clone(),
@@ -587,7 +581,7 @@ impl Conversation {
         }
         result
     }
-    fn validate_send(&self) -> Result<()> {
+    fn validate_send(&self, agent_command: Option<&str>) -> Result<()> {
         if self.configuration_pending {
             return Err(Error::new(
                 "INVALID_ARGUMENT",
@@ -601,7 +595,7 @@ impl Conversation {
             ));
         }
         self.require_project_agent()?;
-        if self.draft().trim().is_empty() && self.images().is_empty() {
+        if agent_command.is_none() && self.draft().trim().is_empty() && self.images().is_empty() {
             return Err(Error::new(
                 "INVALID_ARGUMENT",
                 "Enter a prompt or attach an image",
@@ -617,7 +611,7 @@ impl Conversation {
         context: Option<crate::service::PreparedDesignStart>,
         agent_command: Option<String>,
     ) -> Result<()> {
-        self.validate_send()?;
+        self.validate_send(agent_command.as_deref())?;
         let context = match context {
             Some(context) => context,
             None => {

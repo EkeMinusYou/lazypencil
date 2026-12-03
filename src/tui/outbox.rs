@@ -14,6 +14,10 @@ pub(super) struct Prompt {
 }
 
 impl Prompt {
+    pub fn has_message(&self) -> bool {
+        !self.text.trim().is_empty() || !self.images.is_empty()
+    }
+
     pub fn display_text(&self) -> std::borrow::Cow<'_, str> {
         self.agent_command.as_deref().map_or_else(
             || std::borrow::Cow::Borrowed(self.text.as_str()),
@@ -77,7 +81,7 @@ impl Outbox {
     }
 
     pub fn push(&mut self, prompt: Prompt) -> Result<()> {
-        if prompt.text.trim().is_empty() && prompt.images.is_empty() {
+        if prompt.agent_command.is_none() && !prompt.has_message() {
             return Err(Error::new("INVALID_ARGUMENT", "Enter a follow-up prompt"));
         }
         if self.queued.len() >= 32
@@ -130,12 +134,6 @@ impl App {
         images: Vec<Attachment>,
         agent_command: Option<String>,
     ) -> Result<()> {
-        if agent_command.is_some() && text.trim().is_empty() {
-            return Err(Error::new(
-                "INVALID_ARGUMENT",
-                "Enter a design request for the selected command",
-            ));
-        }
         if self.input.is_some() {
             return Err(Error::new(
                 "INVALID_ARGUMENT",

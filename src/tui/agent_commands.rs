@@ -128,6 +128,12 @@ impl Picker {
             let prompt = app.outbox.queued.front_mut().ok_or_else(|| {
                 Error::new("INVALID_ARGUMENT", "There is no queued request to update")
             })?;
+            if name.is_none() && !prompt.has_message() {
+                app.set_attention_status(
+                    "A queued request needs a command, message, or image.".into(),
+                );
+                return Ok(false);
+            }
             let previous = std::mem::replace(&mut prompt.agent_command, name);
             if let Err(error) = app.outbox.save(app.conversation.directory()) {
                 app.outbox

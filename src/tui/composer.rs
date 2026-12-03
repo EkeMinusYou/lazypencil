@@ -471,7 +471,9 @@ impl App {
         }
         self.editor.set_block(block);
         let input = self.editor.block().unwrap().inner(prompt);
-        let placeholder = if self.conversation.active() {
+        let placeholder = if self.outbox.draft_command.is_some() {
+            "Optional input…"
+        } else if self.conversation.active() {
             "Add a follow-up…"
         } else if input.width >= 26 {
             "Describe a design change…"

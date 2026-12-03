@@ -26,6 +26,57 @@ fn agent_command_wire_prompts(temp: &TempDir) -> Vec<Value> {
 }
 
 #[test]
+fn agent_command_selection_sends_without_a_message() {
+    for (agent, mode, command, prompt, prefix) in [
+        (
+            "codex",
+            "agent-commands-codex",
+            "$layout-review",
+            "",
+            "$layout-review",
+        ),
+        ("claude", "agent-commands-claude", "model", " \n ", "/model"),
+    ] {
+        runtime().block_on(async {
+            let temp = TempDir::new().unwrap();
+            let mut app = app_with_agent(&temp, mode, agent);
+            let worker = Worker::start(
+                app.conversation.store().clone(),
+                vec![],
+                Backend::halfblocks(),
+                172,
+            )
+            .unwrap();
+            app.conversation.connect().unwrap();
+            wait_for_agent_commands(&mut app, command).await;
+            app.editor = editor(prompt);
+            assert_eq!(app.submit().await.unwrap_err().code, "INVALID_ARGUMENT");
+
+            app.modal = Some(command_modal(commands::Action::AgentCommands));
+            press(&mut app, KeyCode::Enter, KeyModifiers::NONE, &worker).await;
+            let Some(checkpoints::Modal::AgentCommands(picker)) = &mut app.modal else {
+                panic!()
+            };
+            picker.paste(command);
+            press(&mut app, KeyCode::Enter, KeyModifiers::NONE, &worker).await;
+            assert!(!temp.path().join("received-prompts.jsonl").exists());
+
+            press(&mut app, KeyCode::Enter, KeyModifiers::NONE, &worker).await;
+            assert_eq!(complete(&mut app).await.last().unwrap()["type"], "complete");
+            let prompts = agent_command_wire_prompts(&temp);
+            assert_eq!(prompts.len(), 1);
+            let text = prompts[0]["prompt"][0]["text"].as_str().unwrap();
+            if agent == "codex" {
+                assert_eq!(text, prefix);
+            } else {
+                assert_eq!(text.split_once("\n\n").unwrap().0, prefix);
+            }
+            app.conversation.close().await.unwrap();
+        });
+    }
+}
+
+#[test]
 fn agent_command_selection_sends_native_prefix_with_document_references_and_images() {
     for (agent, mode, command, prefix) in [
         (

@@ -78,7 +78,13 @@ pub(crate) fn invocation(name: &str) -> String {
 }
 
 pub(crate) fn command_prompt(name: &str, arguments: &str) -> String {
-    format!("{} {}", invocation(name), arguments.trim_start())
+    let invocation = invocation(name);
+    let arguments = arguments.trim_start();
+    if arguments.is_empty() {
+        invocation
+    } else {
+        format!("{invocation} {arguments}")
+    }
 }
 
 pub(super) async fn require_advertised(

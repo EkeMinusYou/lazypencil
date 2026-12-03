@@ -82,16 +82,17 @@ ACP adapter that advertises the `ultrafast` value in its speed options.
 ### Use an agent skill
 
 Open **Agent commands…** from the command palette to search the commands
-advertised by the connected Codex or Claude Code session. Select a skill, add
-your design request and send it with any images or node references. The agent
-loads its own installed skill. The selection appears above the prompt and
-**Remove command** clears it in the picker.
+advertised by the connected Codex or Claude Code session. Select a skill or
+command, then use the send key. The message is optional, and you can include
+images or node references. The agent loads its own installed skill. The
+selection appears above the prompt. Use **Remove command** in the picker to
+clear it.
 
 A request with a selected command waits for the next turn while the agent is
 working. If the command disappears, open **Edit queued agent command…** to
-replace or remove it on the first paused request, then use **Resume queued
-prompts**. A failed request restored to the draft can be fixed in **Agent
-commands…**.
+replace it on the first paused request. You can also remove the command if the
+request includes a message or image. Then use **Resume queued prompts**. To fix a
+failed request restored to the draft, open **Agent commands…**.
 
 ### Refer to nodes and diagnostics
 
