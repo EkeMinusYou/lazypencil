@@ -1,5 +1,5 @@
 //! The document modal shares the workspace's panels, palette and selection style.
-use super::super::{clean, composer, modal, mouse, panel, theme, workspace};
+use super::super::{centered, clean, composer, modal, mouse, panel, theme, workspace};
 use crate::{config::keys::PanelLayout, documents::Listing};
 use ratatui::{
     Frame,
@@ -39,14 +39,13 @@ impl View<'_> {
             pointer.scope = scope;
         }
         empty_workspace(frame, self.layout, self.agent);
-        let area = modal::area(frame.area());
-        let width = area.width.saturating_sub(4);
+        let popup = popup(frame.area());
+        let width = popup.width.saturating_sub(4);
         let hints = self.footer_hints(width);
         let footer_rows = hints.last().map_or(0, |(area, _, _)| area.bottom());
         let messages = self.messages();
         let message_rows = (messages.line_count(width).min(3) as u16)
-            .min(area.height.saturating_sub(7 + footer_rows));
-        let popup = popup(area, self.paths.len(), message_rows + footer_rows);
+            .min(popup.height.saturating_sub(7 + footer_rows));
         let inner = modal::surface(frame, popup).inner(Margin {
             horizontal: 1,
             vertical: 0,
@@ -182,9 +181,14 @@ impl View<'_> {
         let path_mode = self.path.is_some();
         let has_results = !self.paths.is_empty();
         let items = [
-            (!path_mode && has_results).then_some(("↑/↓", "Select", None)),
-            (path_mode || has_results).then_some(("Enter", "Open", Some(Action::Accept))),
-            Some((
+            ("↑/↓", "Select", None, !path_mode && has_results),
+            (
+                "Enter",
+                "Open",
+                Some(Action::Accept),
+                path_mode || has_results,
+            ),
+            (
                 "Ctrl+L",
                 if path_mode {
                     "Search files"
@@ -192,13 +196,14 @@ impl View<'_> {
                     "Type path"
                 },
                 Some(Action::DocumentPath),
-            )),
-            Some(("Esc", "Clear", Some(Action::Close))),
-            Some(("Ctrl+C", "Quit", None)),
+                true,
+            ),
+            ("Esc", "Clear", Some(Action::Close), true),
+            ("Ctrl+C", "Quit", None, true),
         ];
         let mut hints = Vec::new();
         let (mut x, mut y) = (0, 0);
-        for (key, label, action) in items.into_iter().flatten() {
+        for (key, label, action, visible) in items {
             let hint = key_hint(key, label);
             let hint_width = hint.width() as u16;
             if hint_width > width {
@@ -208,18 +213,18 @@ impl View<'_> {
                 x = 0;
                 y += 1;
             }
-            hints.push((Rect::new(x, y, hint_width, 1), hint, action));
+            if visible {
+                hints.push((Rect::new(x, y, hint_width, 1), hint, action));
+            }
             x += hint_width + 2;
         }
         hints
     }
 }
 
-fn popup(mut area: Rect, count: usize, extra_rows: u16) -> Rect {
-    let height = (count.clamp(1, 13) as u16 + 6 + extra_rows).min(area.height);
-    area.y += (area.height - height) / 2;
-    area.height = height;
-    area
+fn popup(area: Rect) -> Rect {
+    let area = modal::area(area);
+    centered(area, area.width, area.height.saturating_sub(2).clamp(1, 20))
 }
 
 pub(super) fn opening(frame: &mut Frame, layout: &PanelLayout, path: &Path, agent: Option<&str>) {
@@ -493,7 +498,7 @@ mod tests {
         ] {
             assert!(!screen.contains(label));
         }
-        let popup = popup(modal::area(buffer.area), 3, 1);
+        let popup = popup(buffer.area);
         assert_eq!(buffer[(popup.x, popup.y)].symbol(), "╭");
         assert_eq!(buffer[(popup.x, popup.y)].fg, theme::colors().frame);
         let selected = buffer
@@ -516,6 +521,69 @@ mod tests {
         assert!(popup.contains(cursor));
         assert_eq!(buffer[(cursor.x, cursor.y)].bg, theme::colors().canvas);
         assert!(popup.x > 0 && popup.y > 1 && popup.bottom() < buffer.area.bottom() - 1);
+    }
+
+    #[test]
+    fn picker_keeps_search_and_footer_positions_while_results_arrive() {
+        let listing = listing();
+        for (width, height) in [(130, 34), (80, 24), (50, 16)] {
+            let mut terminal = Terminal::new(TestBackend::new(width, height)).unwrap();
+            let mut view = View {
+                layout: &PanelLayout::default(),
+                listing: &listing,
+                paths: &[],
+                selected: 0,
+                filter: "",
+                editor: &Default::default(),
+                path: None,
+                notice: "",
+                done: false,
+                agent: None,
+            };
+            let labels = [
+                "Find a .pen file…",
+                "/work/designs",
+                "Ctrl+L Type path",
+                "Esc Clear",
+                "Ctrl+C Quit",
+            ];
+            let mut positions = |view: &View<'_>| {
+                terminal
+                    .draw(|frame| {
+                        view.draw(
+                            frame,
+                            &mut ListState::default(),
+                            &mut mouse::Pointer::default(),
+                        )
+                    })
+                    .unwrap();
+                let screen = text(terminal.backend().buffer());
+                labels.map(|label| {
+                    screen
+                        .lines()
+                        .enumerate()
+                        .find_map(|(row, line)| {
+                            line.find(label)
+                                .map(|index| (row, Line::raw(&line[..index]).width()))
+                        })
+                        .unwrap_or_else(|| panic!("Missing {label} at {width}x{height}:\n{screen}"))
+                })
+            };
+            let searching = positions(&view);
+            view.paths = &listing.documents;
+            view.done = true;
+            assert_eq!(
+                positions(&view),
+                searching,
+                "Results moved controls at {width}x{height}"
+            );
+            view.notice = "The selected file is invalid. Choose another file.";
+            assert_eq!(
+                positions(&view),
+                searching,
+                "A notice moved controls at {width}x{height}"
+            );
+        }
     }
 
     #[test]
