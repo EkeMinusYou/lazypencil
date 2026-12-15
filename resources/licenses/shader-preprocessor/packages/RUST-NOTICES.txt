@@ -265,19 +265,19 @@ semver@1.0.28
 Declared license: MIT OR Apache-2.0
 Published package authors: David Tolnay <dtolnay@gmail.com>
 
-serde@1.0.229
+serde@1.0.230
 Declared license: MIT OR Apache-2.0
 Published package authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>
 
-serde_core@1.0.229
+serde_core@1.0.230
 Declared license: MIT OR Apache-2.0
 Published package authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>
 
-serde_derive@1.0.229
+serde_derive@1.0.230
 Declared license: MIT OR Apache-2.0
 Published package authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>
 
-serde_json@1.0.154
+serde_json@1.0.157
 Declared license: MIT OR Apache-2.0
 Verbatim source attribution comments:
 // copyright Alexander Huszagh.
@@ -579,10 +579,10 @@ quote@1.0.47 :: archive :: LICENSE-MIT
 rowan@0.16.1 :: archive :: LICENSE-MIT
 rustc-hash@1.1.0 :: archive :: LICENSE-MIT
 semver@1.0.28 :: archive :: LICENSE-MIT
-serde@1.0.229 :: archive :: LICENSE-MIT
-serde_core@1.0.229 :: archive :: LICENSE-MIT
-serde_derive@1.0.229 :: archive :: LICENSE-MIT
-serde_json@1.0.154 :: archive :: LICENSE-MIT
+serde@1.0.230 :: archive :: LICENSE-MIT
+serde_core@1.0.230 :: archive :: LICENSE-MIT
+serde_derive@1.0.230 :: archive :: LICENSE-MIT
+serde_json@1.0.157 :: archive :: LICENSE-MIT
 smol_str@0.3.7 :: archive :: LICENSE-MIT
 syn@2.0.119 :: archive :: LICENSE-MIT
 syn@3.0.9 :: archive :: LICENSE-MIT
@@ -1056,10 +1056,10 @@ libc@0.2.191 :: archive :: LICENSE-APACHE
 proc-macro2@1.0.107 :: archive :: LICENSE-APACHE
 quote@1.0.47 :: archive :: LICENSE-APACHE
 semver@1.0.28 :: archive :: LICENSE-APACHE
-serde@1.0.229 :: archive :: LICENSE-APACHE
-serde_core@1.0.229 :: archive :: LICENSE-APACHE
-serde_derive@1.0.229 :: archive :: LICENSE-APACHE
-serde_json@1.0.154 :: archive :: LICENSE-APACHE
+serde@1.0.230 :: archive :: LICENSE-APACHE
+serde_core@1.0.230 :: archive :: LICENSE-APACHE
+serde_derive@1.0.230 :: archive :: LICENSE-APACHE
+serde_json@1.0.157 :: archive :: LICENSE-APACHE
 syn@2.0.119 :: archive :: LICENSE-APACHE
 syn@3.0.9 :: archive :: LICENSE-APACHE
 thiserror@2.0.21 :: archive :: LICENSE-APACHE
