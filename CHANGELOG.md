@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.16
+
+- Run an agent command from the TUI without typing an additional message.
+- Keep the search field and keyboard hints in place as the startup document list changes.
+- Update `serde_json` to 1.0.157 to address RUSTSEC-2026-0649, RUSTSEC-2026-0650 and RUSTSEC-2026-0659 in the application, shader preprocessor and development tools.
+
 ## 0.2.15
 
 - Open the TUI with `--node ID` to fit the initial preview to a known node, and keep the current zoom while searching the preview.
