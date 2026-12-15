@@ -66,7 +66,11 @@ checks affected by that edit, rather than starting every unrelated suite again.
 
 Run `bash scripts/check-before-push.sh` while editing, or pass a commit such as
 `HEAD` to check the committed snapshot. It checks application and tool formatting,
-Rust notice bundles, and reviewed Skia wrapper sources without a native build.
+Rust notice bundles, reviewed Skia wrapper sources, and the embedded shader Wasm
+against its source files without a native build. When `cargo-deny` is on `PATH`,
+it also runs the CI dependency audit on all three lockfiles. This needs network
+access to refresh the advisory database. CI always requires the audit on full
+and tools runs.
 In a checkout with no existing hook configuration, enable the automatic check
 for pushes to `main` with `git config --local core.hooksPath .githooks`.
 
