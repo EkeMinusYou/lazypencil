@@ -1,5 +1,5 @@
 {
-  "cargo_lock_sha256": "0cc6073754589c43c09198ac7870448277d6b9ebe35488d8c4ede2acd668fdc6",
+  "cargo_lock_sha256": "5e862efaf87477a662913c64b34844662fa905761f3f884e364572d1cae3463c",
   "format_version": 1,
   "license_references": [
     {
@@ -7028,10 +7028,10 @@
         }
       ],
       "license": "MIT",
-      "manifest_sha256": "b854fd72bc48515dc69491bd1933ba7982622f34480c495c84babbcd9b9033b2",
+      "manifest_sha256": "8db224fdae6c680002e03bcb09a109f6d65ee1b9be28c9c2caf1e95d42cc7b92",
       "name": "lazypencil",
       "source": "workspace",
-      "version": "0.2.15",
+      "version": "0.2.16",
       "workspace_path": "."
     },
     {
