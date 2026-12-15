@@ -3,13 +3,13 @@
   "files": [
     {
       "path": "RUST-NOTICES.txt",
-      "bytes": 1176157,
-      "sha256": "2113baa469d666b62f8a05de6c0f25ab180a1c8ca6834930cd98894ea2f461f6"
+      "bytes": 1176437,
+      "sha256": "cec7e9841017abe827f4a334946230757395db65f17a516c4b881567b2cd8cb4"
     },
     {
       "path": "index.json",
-      "bytes": 1212483,
-      "sha256": "543ccf37772478663a1dc26f11333e42537126cd121a7ead31fac5135de7d2a2"
+      "bytes": 1213933,
+      "sha256": "6f49c3e0114a5287630a99229677521e168c215734fc822e407fc0b5039cf13b"
     },
     {
       "path": "texts/000b4962e6b27176a0ff89cce4be555b16472cafb5671eb2804a8fdac6854793.txt",

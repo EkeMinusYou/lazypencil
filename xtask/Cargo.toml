@@ -53,8 +53,8 @@ lzma-rust2 = { version = "=0.23.0", default-features = false, features = ["std",
 png = "=0.18.1"
 regex = "1.12"
 roxmltree = "0.21.1"
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = { version = "1.0.154", features = ["raw_value"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["raw_value"] }
 sha2 = "0.11.1"
 sha1 = "0.10"
 shell-words = "1.1.1"

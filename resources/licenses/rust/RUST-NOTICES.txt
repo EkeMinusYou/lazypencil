@@ -1103,11 +1103,11 @@ Verbatim source attribution comments:
 // SPDX-License-Identifier: Apache-2.0 OR MIT
   Source: src/error.rs:1, src/lib.rs:1, src/pin_project/args.rs:1, src/pin_project/attribute.rs:1, src/pin_project/derive.rs:1, src/pin_project/mod.rs:1, src/pinned_drop.rs:1, src/utils.rs:1
 
-pin-project-lite@0.2.17
+pin-project-lite@0.2.19
 Declared license: Apache-2.0 OR MIT
 Verbatim source attribution comments:
 // SPDX-License-Identifier: Apache-2.0 OR MIT
-  Source: src/lib.rs:1, tests/auxiliary/mod.rs:1, tests/compiletest.rs:1, tests/drop_order.rs:1, tests/expand/default/enum.rs:1, tests/expand/default/struct.rs:1, tests/expand/multifields/enum.rs:1, tests/expand/multifields/struct.rs:1, tests/expand/naming/enum-all.rs:1, tests/expand/naming/enum-mut.rs:1, tests/expand/naming/enum-none.rs:1, tests/expand/naming/enum-ref.rs:1, tests/expand/naming/struct-all.rs:1, tests/expand/naming/struct-mut.rs:1, tests/expand/naming/struct-none.rs:1, tests/expand/naming/struct-ref.rs:1, tests/expand/not_unpin/enum.rs:1, tests/expand/not_unpin/struct.rs:1, tests/expand/pinned_drop/enum.rs:1, tests/expand/pinned_drop/struct.rs:1, tests/expand/pub/enum.rs:1, tests/expand/pub/struct.rs:1, tests/expandtest.rs:1, tests/include/basic.rs:1, tests/proper_unpin.rs:1, tests/test.rs:1, tests/ui/not_unpin/conflict-unpin.rs:1, tests/ui/not_unpin/negative_impls_stable.rs:1, tests/ui/pin_project/conflict-drop.rs:1, tests/ui/pin_project/conflict-unpin.rs:1, tests/ui/pin_project/invalid-bounds.rs:1, tests/ui/pin_project/invalid.rs:1, tests/ui/pin_project/negative_impls_stable.rs:1, tests/ui/pin_project/overlapping_lifetime_names.rs:1, tests/ui/pin_project/overlapping_unpin_struct.rs:1, tests/ui/pin_project/packed.rs:1, tests/ui/pin_project/unpin_sneaky.rs:1, tests/ui/pin_project/unsupported.rs:1, tests/ui/pinned_drop/call-drop-inner.rs:1, tests/ui/pinned_drop/conditional-drop-impl.rs:1
+  Source: src/lib.rs:1, tests/auxiliary/mod.rs:1, tests/compiletest.rs:1, tests/drop_order.rs:1, tests/expand/default/enum.rs:1, tests/expand/default/struct.rs:1, tests/expand/multifields/enum.rs:1, tests/expand/multifields/struct.rs:1, tests/expand/naming/enum-all.rs:1, tests/expand/naming/enum-mut.rs:1, tests/expand/naming/enum-none.rs:1, tests/expand/naming/enum-ref.rs:1, tests/expand/naming/struct-all.rs:1, tests/expand/naming/struct-mut.rs:1, tests/expand/naming/struct-none.rs:1, tests/expand/naming/struct-ref.rs:1, tests/expand/not_unpin/enum.rs:1, tests/expand/not_unpin/struct.rs:1, tests/expand/pinned_drop/enum.rs:1, tests/expand/pinned_drop/struct.rs:1, tests/expand/pub/enum.rs:1, tests/expand/pub/struct.rs:1, tests/expandtest.rs:1, tests/include/basic.rs:1, tests/proper_unpin.rs:1, tests/test.rs:1, tests/ui/not_unpin/conflict-unpin.rs:1, tests/ui/not_unpin/invalid.rs:1, tests/ui/not_unpin/negative_impls_stable.rs:1, tests/ui/pin_project/conflict-drop-unsized-slice.rs:1, tests/ui/pin_project/conflict-drop-unsized-trait-object.rs:1, tests/ui/pin_project/conflict-drop.rs:1, tests/ui/pin_project/conflict-unpin.rs:1, tests/ui/pin_project/invalid-bounds.rs:1, tests/ui/pin_project/invalid.rs:1, tests/ui/pin_project/negative_impls_stable.rs:1, tests/ui/pin_project/overlapping_lifetime_names.rs:1, tests/ui/pin_project/overlapping_unpin_struct.rs:1, tests/ui/pin_project/unpin_sneaky.rs:1, tests/ui/pin_project/unsupported.rs:1, tests/ui/pinned_drop/call-drop-inner.rs:1, tests/ui/pinned_drop/cfg-disabled.rs:1, tests/ui/pinned_drop/conditional-drop-impl.rs:1, tests/ui/pinned_drop/project_replace.rs:1, tests/ui/pinned_drop/wrong-type.rs:1, tests/ui-disabled/pin_project/packed.rs:1
 
 pkg-config@0.3.34
 Declared license: MIT OR Apache-2.0
@@ -1708,15 +1708,15 @@ semver@1.0.28
 Declared license: MIT OR Apache-2.0
 Published package authors: David Tolnay <dtolnay@gmail.com>
 
-serde@1.0.229
+serde@1.0.230
 Declared license: MIT OR Apache-2.0
 Published package authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>
 
-serde_core@1.0.229
+serde_core@1.0.230
 Declared license: MIT OR Apache-2.0
 Published package authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>
 
-serde_derive@1.0.229
+serde_derive@1.0.230
 Declared license: MIT OR Apache-2.0
 Published package authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>
 
@@ -1724,7 +1724,7 @@ serde_derive_internals@0.30.0
 Declared license: MIT OR Apache-2.0
 Published package authors: Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>
 
-serde_json@1.0.154
+serde_json@1.0.157
 Declared license: MIT OR Apache-2.0
 Verbatim source attribution comments:
 // copyright Alexander Huszagh.
@@ -3741,7 +3741,7 @@ miniz_oxide@0.9.1 :: archive :: LICENSE-APACHE.md
 num-conv@0.2.2 :: archive :: LICENSE-Apache
 pin-project@1.1.13 :: archive :: LICENSE-APACHE
 pin-project-internal@1.1.13 :: archive :: LICENSE-APACHE
-pin-project-lite@0.2.17 :: archive :: LICENSE-APACHE
+pin-project-lite@0.2.19 :: archive :: LICENSE-APACHE
 portable-atomic@1.15.0 :: archive :: LICENSE-APACHE
 portable-atomic-util@0.2.8 :: archive :: LICENSE-APACHE
 time@0.3.55 :: archive :: LICENSE-Apache
@@ -7310,7 +7310,7 @@ parking@2.2.1 :: archive :: LICENSE-MIT
 pastey@0.2.3 :: archive :: LICENSE-MIT
 pin-project@1.1.13 :: archive :: LICENSE-MIT
 pin-project-internal@1.1.13 :: archive :: LICENSE-MIT
-pin-project-lite@0.2.17 :: archive :: LICENSE-MIT
+pin-project-lite@0.2.19 :: archive :: LICENSE-MIT
 portable-atomic@1.15.0 :: archive :: LICENSE-MIT
 portable-atomic-util@0.2.8 :: archive :: LICENSE-MIT
 prettyplease@0.2.37 :: archive :: LICENSE-MIT
@@ -7322,11 +7322,11 @@ rustix@0.38.44 :: archive :: LICENSE-MIT
 rustix@1.1.5 :: archive :: LICENSE-MIT
 rustversion@1.0.23 :: archive :: LICENSE-MIT
 semver@1.0.28 :: archive :: LICENSE-MIT
-serde@1.0.229 :: archive :: LICENSE-MIT
-serde_core@1.0.229 :: archive :: LICENSE-MIT
-serde_derive@1.0.229 :: archive :: LICENSE-MIT
+serde@1.0.230 :: archive :: LICENSE-MIT
+serde_core@1.0.230 :: archive :: LICENSE-MIT
+serde_derive@1.0.230 :: archive :: LICENSE-MIT
 serde_derive_internals@0.30.0 :: archive :: LICENSE-MIT
-serde_json@1.0.154 :: archive :: LICENSE-MIT
+serde_json@1.0.157 :: archive :: LICENSE-MIT
 syn@2.0.119 :: archive :: LICENSE-MIT
 syn@3.0.9 :: archive :: LICENSE-MIT
 thiserror@1.0.69 :: archive :: LICENSE-MIT
@@ -10920,11 +10920,11 @@ ref-cast-impl@1.0.27 :: archive :: LICENSE-APACHE
 rustversion@1.0.23 :: archive :: LICENSE-APACHE
 ryu@1.0.23 :: archive :: LICENSE-APACHE
 semver@1.0.28 :: archive :: LICENSE-APACHE
-serde@1.0.229 :: archive :: LICENSE-APACHE
-serde_core@1.0.229 :: archive :: LICENSE-APACHE
-serde_derive@1.0.229 :: archive :: LICENSE-APACHE
+serde@1.0.230 :: archive :: LICENSE-APACHE
+serde_core@1.0.230 :: archive :: LICENSE-APACHE
+serde_derive@1.0.230 :: archive :: LICENSE-APACHE
 serde_derive_internals@0.30.0 :: archive :: LICENSE-APACHE
-serde_json@1.0.154 :: archive :: LICENSE-APACHE
+serde_json@1.0.157 :: archive :: LICENSE-APACHE
 syn@2.0.119 :: archive :: LICENSE-APACHE
 syn@3.0.9 :: archive :: LICENSE-APACHE
 thiserror@1.0.69 :: archive :: LICENSE-APACHE
